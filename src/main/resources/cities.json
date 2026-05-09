@@ -1,0 +1,73 @@
+[
+  {
+    "name": "Istanbul",
+    "population": 15840900,
+    "area": 5461.0,
+    "currentTemperature": 18.5,
+    "currentWeatherState": "CLOUDY"
+  },
+  {
+    "name": "Ankara",
+    "population": 5782285,
+    "area": 24521.0,
+    "currentTemperature": 14.0,
+    "currentWeatherState": "SUNNY"
+  },
+  {
+    "name": "Izmir",
+    "population": 4479525,
+    "area": 11973.0,
+    "currentTemperature": 22.0,
+    "currentWeatherState": "SUNNY"
+  },
+  {
+    "name": "Bursa",
+    "population": 3194720,
+    "area": 10811.0,
+    "currentTemperature": 16.5,
+    "currentWeatherState": "RAINY"
+  },
+  {
+    "name": "Antalya",
+    "population": 2696880,
+    "area": 20177.0,
+    "currentTemperature": 25.0,
+    "currentWeatherState": "SUNNY"
+  },
+  {
+    "name": "Konya",
+    "population": 2320241,
+    "area": 40838.0,
+    "currentTemperature": 12.5,
+    "currentWeatherState": "CLOUDY"
+  },
+  {
+    "name": "Erzurum",
+    "population": 749754,
+    "area": 25066.0,
+    "currentTemperature": -2.0,
+    "currentWeatherState": "SNOWY"
+  },
+  {
+    "name": "Trabzon",
+    "population": 824352,
+    "area": 4685.0,
+    "currentTemperature": 11.0,
+    "currentWeatherState": "RAINY"
+  },
+  {
+    "name": "Eskisehir",
+    "population": 915418,
+    "area": 13960.0,
+    "currentTemperature": 10.5,
+    "currentWeatherState": "CLOUDY"
+  },
+  {
+    "name": "Kars",
+    "population": 274829,
+    "area": 10193.0,
+    "currentTemperature": -5.0,
+    "currentWeatherState": "SNOWY"
+  }
+]
+

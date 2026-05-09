@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1100" viewBox="0 0 1500 1100">
+  <defs>
+    <style>
+      .title { font: bold 28px Arial, sans-serif; fill: #1f2937; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #4b5563; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 2; rx: 6; }
+      .pattern { fill: #e8f1ff; stroke: #2563eb; stroke-width: 2; rx: 6; }
+      .ui { fill: #f4f7f2; stroke: #4d7c0f; stroke-width: 2; rx: 6; }
+      .text { font: 14px Arial, sans-serif; fill: #111827; }
+      .small { font: 12px Arial, sans-serif; fill: #374151; }
+      .header { font: bold 15px Arial, sans-serif; fill: #111827; }
+      .line { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #475569; stroke-width: 2; fill: none; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+      .inherit { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#triangle); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="triangle" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="45" class="title">Travel Planner System - UML Class Diagram</text>
+  <text x="40" y="72" class="subtitle">Shows the required design patterns and key application classes.</text>
+
+  <!-- Model and Repository -->
+  <rect x="40" y="110" width="270" height="120" class="box"/>
+  <text x="55" y="135" class="header">City</text>
+  <text x="55" y="160" class="text">- name: String</text>
+  <text x="55" y="180" class="text">- population: int</text>
+  <text x="55" y="200" class="text">- area: double</text>
+  <text x="55" y="220" class="text">- currentTemperature: double</text>
+
+  <rect x="340" y="110" width="210" height="95" class="box"/>
+  <text x="355" y="135" class="header">WeatherState</text>
+  <text x="355" y="160" class="text">SUNNY, CLOUDY</text>
+  <text x="355" y="180" class="text">RAINY, SNOWY</text>
+
+  <rect x="610" y="100" width="300" height="150" class="pattern"/>
+  <text x="625" y="125" class="header">CityRepository</text>
+  <text x="625" y="145" class="small">Pattern role: Singleton</text>
+  <text x="625" y="175" class="text">- instance: CityRepository</text>
+  <text x="625" y="195" class="text">- cities: List&lt;City&gt;</text>
+  <text x="625" y="220" class="text">+ getInstance()</text>
+  <text x="625" y="240" class="text">+ getCities()</text>
+
+  <rect x="960" y="110" width="250" height="120" class="box"/>
+  <text x="975" y="135" class="header">CityJsonParser</text>
+  <text x="975" y="165" class="text">+ parseCities(json)</text>
+  <text x="975" y="190" class="small">Reads cities.json input</text>
+
+  <!-- Strategy -->
+  <rect x="40" y="310" width="300" height="120" class="pattern"/>
+  <text x="55" y="335" class="header">CitySortStrategy</text>
+  <text x="55" y="355" class="small">Pattern role: Strategy</text>
+  <text x="55" y="385" class="text">+ getDisplayName()</text>
+  <text x="55" y="405" class="text">+ sort(cities)</text>
+
+  <rect x="390" y="285" width="240" height="70" class="box"/>
+  <text x="405" y="312" class="header">NameSortStrategy</text>
+  <text x="405" y="335" class="text">sort by city name</text>
+
+  <rect x="390" y="375" width="240" height="70" class="box"/>
+  <text x="405" y="402" class="header">PopulationSortStrategy</text>
+  <text x="405" y="425" class="text">sort by population</text>
+
+  <rect x="390" y="465" width="240" height="70" class="box"/>
+  <text x="405" y="492" class="header">AreaSortStrategy</text>
+  <text x="405" y="515" class="text">sort by area</text>
+
+  <rect x="700" y="350" width="230" height="115" class="box"/>
+  <text x="715" y="375" class="header">CitySorter</text>
+  <text x="715" y="405" class="text">- strategy</text>
+  <text x="715" y="430" class="text">+ setStrategy()</text>
+  <text x="715" y="450" class="text">+ sort()</text>
+
+  <!-- Iterator -->
+  <rect x="40" y="610" width="300" height="135" class="pattern"/>
+  <text x="55" y="635" class="header">WeatherCityIterator</text>
+  <text x="55" y="655" class="small">Pattern role: Iterator</text>
+  <text x="55" y="685" class="text">- cities: List&lt;City&gt;</text>
+  <text x="55" y="705" class="text">- targetWeatherState</text>
+  <text x="55" y="730" class="text">+ hasNext(), next()</text>
+
+  <rect x="390" y="575" width="220" height="62" class="box"/>
+  <text x="405" y="612" class="header">SunnyCityIterator</text>
+  <rect x="390" y="650" width="220" height="62" class="box"/>
+  <text x="405" y="687" class="header">CloudyCityIterator</text>
+  <rect x="390" y="725" width="220" height="62" class="box"/>
+  <text x="405" y="762" class="header">RainyCityIterator</text>
+  <rect x="390" y="800" width="220" height="62" class="box"/>
+  <text x="405" y="837" class="header">SnowyCityIterator</text>
+
+  <rect x="700" y="650" width="260" height="90" class="box"/>
+  <text x="715" y="675" class="header">WeatherIteratorFactory</text>
+  <text x="715" y="705" class="text">+ createIterator()</text>
+
+  <!-- Observer -->
+  <rect x="1010" y="310" width="230" height="100" class="pattern"/>
+  <text x="1025" y="335" class="header">WeatherSubject</text>
+  <text x="1025" y="355" class="small">Pattern role: Subject</text>
+  <text x="1025" y="385" class="text">+ add/removeObserver()</text>
+
+  <rect x="1260" y="310" width="210" height="100" class="pattern"/>
+  <text x="1275" y="335" class="header">WeatherObserver</text>
+  <text x="1275" y="355" class="small">Pattern role: Observer</text>
+  <text x="1275" y="385" class="text">+ onWeatherUpdated()</text>
+
+  <rect x="1010" y="455" width="300" height="140" class="box"/>
+  <text x="1025" y="480" class="header">WeatherReportProvider</text>
+  <text x="1025" y="510" class="text">- observers</text>
+  <text x="1025" y="530" class="text">- ScheduledExecutorService</text>
+  <text x="1025" y="555" class="text">+ start(), stop()</text>
+  <text x="1025" y="575" class="text">+ updateWeatherOnce()</text>
+
+  <!-- Decorator -->
+  <rect x="40" y="910" width="240" height="120" class="pattern"/>
+  <text x="55" y="935" class="header">CityPlan</text>
+  <text x="55" y="955" class="small">Pattern role: Component</text>
+  <text x="55" y="985" class="text">+ getCost()</text>
+  <text x="55" y="1005" class="text">+ getRequiredHours()</text>
+
+  <rect x="320" y="910" width="220" height="90" class="box"/>
+  <text x="335" y="935" class="header">BaseCityPlan</text>
+  <text x="335" y="965" class="text">wraps selected City</text>
+
+  <rect x="600" y="900" width="270" height="130" class="pattern"/>
+  <text x="615" y="925" class="header">ActivityPlanDecorator</text>
+  <text x="615" y="945" class="small">Pattern role: Decorator</text>
+  <text x="615" y="975" class="text">- wrappedPlan: CityPlan</text>
+  <text x="615" y="1000" class="text">adds cost and hours</text>
+
+  <rect x="930" y="860" width="230" height="60" class="box"/>
+  <text x="945" y="896" class="header">MuseumVisit</text>
+  <rect x="930" y="935" width="230" height="60" class="box"/>
+  <text x="945" y="971" class="header">ShoppingMallVisit</text>
+  <rect x="1190" y="860" width="230" height="60" class="box"/>
+  <text x="1205" y="896" class="header">ParkVisit</text>
+  <rect x="1190" y="935" width="230" height="60" class="box"/>
+  <text x="1205" y="971" class="header">CityCenterVisit</text>
+
+  <!-- UI -->
+  <rect x="1040" y="650" width="330" height="150" class="ui"/>
+  <text x="1055" y="675" class="header">TravelPlannerFrame</text>
+  <text x="1055" y="705" class="text">Swing GUI</text>
+  <text x="1055" y="730" class="text">uses sorting, filtering, charts</text>
+  <text x="1055" y="755" class="text">implements WeatherObserver</text>
+  <text x="1055" y="780" class="text">builds decorated CityPlan</text>
+
+  <rect x="1040" y="110" width="220" height="85" class="box"/>
+  <text x="1055" y="140" class="header">Main</text>
+  <text x="1055" y="168" class="text">starts GUI or smoke tests</text>
+
+  <!-- Relationships -->
+  <path d="M 310 165 L 340 165" class="line"/>
+  <path d="M 910 175 L 960 175" class="line"/>
+  <path d="M 610 175 L 310 175" class="line"/>
+
+  <path d="M 390 320 L 340 350" class="inherit"/>
+  <path d="M 390 410 L 340 370" class="inherit"/>
+  <path d="M 390 500 L 340 395" class="inherit"/>
+  <path d="M 700 405 L 340 370" class="line"/>
+
+  <path d="M 390 606 L 340 655" class="inherit"/>
+  <path d="M 390 681 L 340 675" class="inherit"/>
+  <path d="M 390 756 L 340 700" class="inherit"/>
+  <path d="M 390 831 L 340 725" class="inherit"/>
+  <path d="M 700 695 L 610 695" class="line"/>
+
+  <path d="M 1160 455 L 1125 410" class="inherit"/>
+  <path d="M 1310 525 L 1260 360" class="line"/>
+  <path d="M 1205 650 L 1270 410" class="inherit"/>
+
+  <path d="M 320 955 L 280 960" class="inherit"/>
+  <path d="M 600 965 L 280 970" class="inherit"/>
+  <path d="M 870 965 L 930 890" class="inherit"/>
+  <path d="M 870 970 L 930 965" class="inherit"/>
+  <path d="M 870 965 L 1190 890" class="inherit"/>
+  <path d="M 870 970 L 1190 965" class="inherit"/>
+
+  <path d="M 1040 150 L 910 150" class="line"/>
+  <path d="M 1040 720 L 930 410" class="line"/>
+  <path d="M 1040 735 L 960 695" class="line"/>
+  <path d="M 1040 770 L 870 965" class="line"/>
+</svg>
+
